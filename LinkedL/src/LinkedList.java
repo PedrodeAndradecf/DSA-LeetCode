@@ -41,7 +41,7 @@
          }
      }
 
-
+    // adicionar um no ao fim da lista
      public void appendNode(int value){
          Node newNode = new Node(value);
          if (length == 0){
@@ -55,7 +55,7 @@
          length++;
 
      }
-
+    // remover o ultimo no
      public Node removeLast() {
          if (length == 0) return null;
          Node temp = head;
@@ -73,4 +73,77 @@
          }
          return temp;
      }
+    // remover o ultimo no
+     public Node removeLastNode() {
+         if (length == 0) return null;
+
+         Node temp = head;
+
+         while (temp.next != null && temp.next.next != null) {
+             temp = temp.next;
+         }
+
+         Node removed = temp.next;   // último nó real
+         tail = temp;
+         tail.next = null;
+         length--;
+
+         if (length == 0) {
+             head = null;
+             tail = null;
+         }
+         return removed;             // devolve o nó removido
+     }
+    // adicionar um no em primeiro na lista
+     public void prependNode(int value){
+         Node newNode = new Node(value);
+         if (length == 0){
+             head = newNode;
+             tail = newNode;
+         }
+         Node temp = head;
+         head = newNode;
+         newNode.next = temp;
+         length++;
+     }
+
+     //prepend corrigdo professor
+     public void prepend(int value){
+         Node newNode = new Node(value);
+         if (length == 0){
+             head = newNode;
+             tail = newNode;
+         }
+         newNode.next = head;
+         head = newNode;
+         length++;
+     }
+     // remover um no que esta em primeiro
+
+     public Node removeFirst(){
+         Node temp = head;
+
+         head = head.next;
+
+         return temp;
+     }
+
+     public Node getNode(int index){
+         int counter = 0;
+         Node temp = head;
+         Node prev = head;
+
+         while (counter < index){
+             if (temp.next != null){
+                 prev = temp;
+                 temp = temp.next;
+                 counter++;
+             }
+
+         }
+
+         return temp;
+     }
+
+
  }
